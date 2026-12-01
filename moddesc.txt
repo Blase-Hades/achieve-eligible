@@ -1,10 +1,10 @@
-#Description file for the modloader
+﻿#Description file for the modloader
 
 $NAME = "Achievement Eligible"
 
 $DESCRIPTION = "Standalone TesmioLoader plugin for WRSR 1.2.0.9. Keeps Steam achievements enabled and unlockable when a save was flagged ineligible, and shows a green Eligible notice. Nothing is written to the save. Derived from oimicum's GPL-3.0 Achievement Unlocker (Workshop 3814944519); this is a separate local mod, not that Workshop item."
 
-$VERSION = "1.0.0"
+$VERSION = "1.0.1"
 
 $USAGE = "Put achieve_eligible.dll together with achieve_eligible.ini into tesmioloader\plugins\. Launch through tesmiolauncher.exe. Do not also enable the old Workshop Achievement Unlocker plugin for the same save session. Settings are in achieve_eligible.ini."
 

@@ -1,4 +1,4 @@
-# Achievement Eligible
+﻿# Achievement Eligible
 
 Standalone [TesmioLoader](https://github.com/MaxLegend/TesmioLoader) plugin for
 **Workers & Resources: Soviet Republic 1.2.0.9**.
@@ -57,10 +57,10 @@ INI must be UTF-8 **without BOM**.
 In `tesmioloader.log`:
 
 ```text
-plugin   achieve_eligible 1.0.0
+plugin   achieve_eligible 1.0.1
 achieve_eligible  ... gate removed
 achieve_eligible  Unlock hooked
-achieve_eligible  active v1.0.0
+achieve_eligible  active v1.0.1
 ```
 
 ## Build

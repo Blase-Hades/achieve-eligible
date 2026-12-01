@@ -10,7 +10,7 @@
 #include "tesmio_plugin.h"
 
 #define PLUGIN_NAME    "achieve_eligible"
-#define PLUGIN_VERSION "1.0.0"
+#define PLUGIN_VERSION "1.0.1"
 #define LOG_PREFIX     "achieve_eligible  "
 
 // WRSR 1.2.0.9 (TesmioLoader 0.4.6).
@@ -26,10 +26,13 @@
 // SOVIET_AchievementControl::Unlock - achievement count is 0x14 on 1.2.0.9.
 #define P_UNLOCK_RVA 0x00053810u
 
-// Conditional branches that bail out when eligibility flags are set. Each site
-// is the 6-byte jcc after `cmp byte ptr [flag], 0`.
+// Conditional branches that bail out when the ineligibility flags (f09/f0A) are
+// set. Each site is the 6-byte jnz after `cmp byte ptr [flag], 0`.
+//
+// Do NOT nop the nearby jz on FLAG_X63 (rva 0x5398D). That flag reads as a
+// readiness / allow bit (exit when clear). Forcing that path open with the
+// bit still zero was associated with ACCESS_VIOLATIONs in play (v1.0.0).
 #define P_GATE_F09_A 0x00053980u
-#define P_GATE_X63   0x0005398Du
 #define P_GATE_F09_B 0x00053A07u
 #define P_GATE_F0A_A 0x000541DAu
 #define P_GATE_F0A_B 0x00054280u
@@ -45,7 +48,6 @@
 #define P_REL_ID_NONE    0x003574F5u
 
 static const BYTE kGateF09A[] = { 0x0F, 0x85, 0x01, 0x0D, 0x00, 0x00 }; // jnz
-static const BYTE kGateX63[]  = { 0x0F, 0x84, 0xF4, 0x0C, 0x00, 0x00 }; // jz
 static const BYTE kGateF09B[] = { 0x0F, 0x85, 0x7A, 0x0C, 0x00, 0x00 }; // jnz
 static const BYTE kGateF0AA[] = { 0x0F, 0x85, 0xA7, 0x04, 0x00, 0x00 }; // jnz
 static const BYTE kGateF0AB[] = { 0x0F, 0x85, 0x01, 0x04, 0x00, 0x00 }; // jnz
@@ -227,13 +229,11 @@ static void RemoveGates()
 {
     ProbeSite(P_GATE_F09_A, 6, "main gate f09 A");
     ProbeSite(P_GATE_F09_B, 6, "main gate f09 B");
-    ProbeSite(P_GATE_X63,   6, "main gate x63");
     ProbeSite(P_GATE_F0A_A, 6, "second gate f0A A");
     ProbeSite(P_GATE_F0A_B, 6, "second gate f0A B");
 
     PatchBytes(P_GATE_F09_A, kGateF09A, kNops6, 6, "main gate f09 A");
     PatchBytes(P_GATE_F09_B, kGateF09B, kNops6, 6, "main gate f09 B");
-    PatchBytes(P_GATE_X63,   kGateX63,  kNops6, 6, "main gate x63");
     PatchBytes(P_GATE_F0A_A, kGateF0AA, kNops6, 6, "second gate f0A A");
     PatchBytes(P_GATE_F0A_B, kGateF0AB, kNops6, 6, "second gate f0A B");
 }
