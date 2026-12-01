@@ -1,0 +1,21 @@
+﻿Achievement Eligible
+====================
+
+Copyright and attribution
+-------------------------
+This plugin is licensed under the GNU General Public License v3.0.
+See LICENSE.
+
+It is a standalone derivative of:
+
+  Achievement Unlocker (TesmioLoader Mod) by oimicum
+  Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3814944519
+  Licensed under GPL-3.0
+
+It uses the TesmioLoader plugin API headers from:
+
+  MaxLegend/TesmioLoader
+  https://github.com/MaxLegend/TesmioLoader
+  Licensed under GPL-3.0
+
+This repository is not affiliated with oimicum, Tesmio/MaxLegend, or 3Division.
